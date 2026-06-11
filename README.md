@@ -1,18 +1,38 @@
 # 🛒 Market Basket Analysis — Analyse du Panier d'Achat
 
-Analyse des associations de produits par **Market Basket Analysis** (analyse du panier) avec calcul des métriques **Support**, **Confidence** et **Lift**.
+Analyse des associations de produits par **Market Basket Analysis** (analyse du panier) avec **4 méthodes** différentes.
 
 ---
 
 ## 📂 Structure du projet
 
-| Fichier | Description |
+```
+📦 Market-Basket-Analysis
+├── 📁 00_Manual_DAX/               # Méthode manuelle (réplication DAX)
+│   ├── Basket_Analysis.ipynb
+│   └── Basket_analysis_mining.md
+├── 📁 01_Apriori/                  # Algorithme Apriori (mlxtend)
+│   ├── Basket_Analysis_Apriori_mlxtend.ipynb
+│   └── basket_analysis_apriori_mlxtend.csv
+├── 📁 02_FPGrowth/                 # Algorithme FP-Growth (mlxtend)
+│   ├── Basket_Analysis_FPGrowth_mlxtend.ipynb
+│   └── basket_analysis_fpgrowth.csv
+├── 📁 03_Cosine_Similarity/        # Similarité Cosinus (scikit-learn)
+│   ├── Basket_Analysis_Cosine_Similarity.ipynb
+│   └── basket_analysis_cosine.csv
+├── 📁 data/                        # Données source
+│   └── groceries_long.csv
+├── README.md
+├── requirements.txt
+└── .gitignore
+```
+
+| Méthode | Description |
 |---------|-------------|
-| `groceries_long.csv` | Données source : 34 459 lignes, 7 835 transactions, 169 produits uniques |
-| `Basket_analysis_mining.md` | Documentation DAX d'origine avec les formules et métriques |
-| `Basket_Analysis.ipynb` | Notebook Jupyter reproduisant le code DAX en Python (9 cellules) |
-| `basket_analysis_results.csv` | Résultat exporté : 9 126 paires de produits avec leurs métriques |
-| `README.md` | Ce fichier |
+| **00_Manual_DAX** | Réplication des calculs DAX (Support, Confidence, Lift) en Python pur |
+| **01_Apriori** | Algorithme Apriori via `mlxtend.frequent_patterns` |
+| **02_FPGrowth** | Algorithme FP-Growth via `mlxtend.frequent_patterns` |
+| **03_Cosine_Similarity** | Similarité cosinus via `scikit-learn` |
 
 ---
 
@@ -42,16 +62,30 @@ Analyse des associations de produits par **Market Basket Analysis** (analyse du 
 ### 1. Prérequis
 
 ```bash
-pip install pandas numpy
+pip install -r requirements.txt
 ```
 
-### 2. Exécution du notebook
+### 2. Exécution des notebooks
 
-Lancer le notebook `Basket_Analysis.ipynb` dans VS Code ou Jupyter.
+Lancer le notebook souhaité dans VS Code ou Jupyter :
 
-### 3. Résultat
+```bash
+# Méthode manuelle
+jupyter notebook "00_Manual_DAX/Basket_Analysis.ipynb"
 
-Le fichier `basket_analysis_results.csv` est généré automatiquement avec les colonnes :
+# Apriori
+jupyter notebook "01_Apriori/Basket_Analysis_Apriori_mlxtend.ipynb"
+
+# FP-Growth
+jupyter notebook "02_FPGrowth/Basket_Analysis_FPGrowth_mlxtend.ipynb"
+
+# Cosine Similarity
+jupyter notebook "03_Cosine_Similarity/Basket_Analysis_Cosine_Similarity.ipynb"
+```
+
+### 3. Résultats
+
+Chaque notebook génère son propre fichier CSV de résultats dans son dossier :
 
 | Colonne | Description |
 |---------|-------------|
@@ -77,23 +111,16 @@ Le notebook contient une cellule de **validation croisée** qui vérifie :
 
 ---
 
-## 📈 Top associations (Support ≥ 0.3%, Lift ≥ 1.5)
+## 📈 Exemple de résultats (Cosine Similarity)
 
-| Produit 1 | Produit 2 | Support | Confidence | Lift |
-|-----------|-----------|:-------:|:----------:|:----:|
-| ham | processed cheese | 0.34% | 13.50% | **8.46** |
-| flour | sugar | 0.50% | 28.26% | **8.45** |
-| processed cheese | white bread | 0.49% | 30.40% | **7.11** |
-| baking powder | sugar | 0.36% | 19.86% | **5.94** |
-| bottled beer | liquor | 0.46% | 5.64% | **5.08** |
-
----
-
-## 🐛 Correction appliquée
-
-Problème : certains noms de produits contenaient les caractères `#` et `` ` ``, ce qui provoquait des erreurs dans les f-strings Python.
-
-**Solution :** Nettoyage automatique des caractères problématiques avec conservation des caractères valides (`/`, `-`, etc.).
+| Produit | Recommandation | Score |
+|---------|---------------|:-----:|
+| whole milk | yogurt | 0.0895 |
+| whole milk | coffee | 0.0632 |
+| whole milk | bread | 0.0621 |
+| yogurt | whole milk | 0.0895 |
+| yogurt | coffee | 0.0891 |
+| yogurt | curd | 0.0843 |
 
 ---
 
