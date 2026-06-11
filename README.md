@@ -1,76 +1,76 @@
-# 🛒 Market Basket Analysis — Analyse du Panier d'Achat
+# 🛒 Market Basket Analysis
 
-Analyse des associations de produits par **Market Basket Analysis** (analyse du panier) avec **4 méthodes** différentes.
+Analysis of product associations using **Market Basket Analysis** with **4 different methods**.
 
 ---
 
-## 📂 Structure du projet
+## 📂 Project Structure
 
 ```
 📦 Market-Basket-Analysis
-├── 📁 00_Manual_DAX/               # Méthode manuelle (réplication DAX)
+├── 📁 00_Manual_DAX/               # Manual DAX replication in Python
 │   ├── Basket_Analysis.ipynb
 │   └── Basket_analysis_mining.md
-├── 📁 01_Apriori/                  # Algorithme Apriori (mlxtend)
+├── 📁 01_Apriori/                  # Apriori algorithm (mlxtend)
 │   ├── Basket_Analysis_Apriori_mlxtend.ipynb
 │   └── basket_analysis_apriori_mlxtend.csv
-├── 📁 02_FPGrowth/                 # Algorithme FP-Growth (mlxtend)
+├── 📁 02_FPGrowth/                 # FP-Growth algorithm (mlxtend)
 │   ├── Basket_Analysis_FPGrowth_mlxtend.ipynb
 │   └── basket_analysis_fpgrowth.csv
-├── 📁 03_Cosine_Similarity/        # Similarité Cosinus (scikit-learn)
+├── 📁 03_Cosine_Similarity/        # Cosine Similarity (scikit-learn)
 │   ├── Basket_Analysis_Cosine_Similarity.ipynb
 │   └── basket_analysis_cosine.csv
-├── 📁 data/                        # Données source
+├── 📁 data/                        # Source data
 │   └── groceries_long.csv
 ├── README.md
 ├── requirements.txt
 └── .gitignore
 ```
 
-| Méthode | Description |
-|---------|-------------|
-| **00_Manual_DAX** | Réplication des calculs DAX (Support, Confidence, Lift) en Python pur |
-| **01_Apriori** | Algorithme Apriori via `mlxtend.frequent_patterns` |
-| **02_FPGrowth** | Algorithme FP-Growth via `mlxtend.frequent_patterns` |
-| **03_Cosine_Similarity** | Similarité cosinus via `scikit-learn` |
+| Method | Description |
+|--------|-------------|
+| **00_Manual_DAX** | Replicates DAX calculations (Support, Confidence, Lift) in pure Python |
+| **01_Apriori** | Apriori algorithm via `mlxtend.frequent_patterns` |
+| **02_FPGrowth** | FP-Growth algorithm via `mlxtend.frequent_patterns` |
+| **03_Cosine_Similarity** | Cosine similarity via `scikit-learn` |
 
 ---
 
-## 📊 Métriques calculées
+## 📊 Metrics
 
-| Métrique | Formule | Signification |
-|----------|---------|---------------|
-| **Support** | Nb(X∩Y) / TotalTrans | Fréquence de la paire dans les transactions |
-| **Confidence** | Nb(X∩Y) / Nb(X) | Probabilité d'acheter Y sachant X |
-| **Lift** | Support(X,Y) / (Support(X) × Support(Y)) | Force de l'association |
+| Metric | Formula | Meaning |
+|--------|---------|---------|
+| **Support** | Count(X∩Y) / TotalTrans | Frequency of the pair in transactions |
+| **Confidence** | Count(X∩Y) / Count(X) | Probability of buying Y given X |
+| **Lift** | Support(X,Y) / (Support(X) × Support(Y)) | Strength of the association |
 
-### Interprétation du Lift
+### Lift Interpretation
 
-| Lift | Signification | Décision |
-|------|---------------|----------|
-| < 1 | Corrélation négative | Ne pas recommander |
-| = 1 | Indépendant | Aléatoire |
-| 1 – 1.5 | Faible | À surveiller |
-| 1.5 – 2 | Bonne | Recommandation croisée |
-| 2 – 5 | Forte | Offre packagée |
-| > 5 | Très forte | Promotion spéciale |
+| Lift | Meaning | Action |
+|------|---------|--------|
+| < 1 | Negative correlation | Do not recommend together |
+| = 1 | Independent | Random |
+| 1 – 1.5 | Weak | Monitor |
+| 1.5 – 2 | Good | Cross-recommendation |
+| 2 – 5 | Strong | Bundle offer |
+| > 5 | Very strong | Special promotion |
 
 ---
 
-## 🚀 Utilisation
+## 🚀 Usage
 
-### 1. Prérequis
+### 1. Prerequisites
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 2. Exécution des notebooks
+### 2. Running the notebooks
 
-Lancer le notebook souhaité dans VS Code ou Jupyter :
+Open the desired notebook in VS Code or Jupyter:
 
 ```bash
-# Méthode manuelle
+# Manual method
 jupyter notebook "00_Manual_DAX/Basket_Analysis.ipynb"
 
 # Apriori
@@ -83,37 +83,37 @@ jupyter notebook "02_FPGrowth/Basket_Analysis_FPGrowth_mlxtend.ipynb"
 jupyter notebook "03_Cosine_Similarity/Basket_Analysis_Cosine_Similarity.ipynb"
 ```
 
-### 3. Résultats
+### 3. Results
 
-Chaque notebook génère son propre fichier CSV de résultats dans son dossier :
+Each notebook generates its own CSV result file in its folder:
 
-| Colonne | Description |
-|---------|-------------|
-| `Product1` | Premier produit (ordre alphabétique) |
-| `Product2` | Second produit |
-| `Basket` | Paire formatée : `produit1 → produit2` |
-| `Support %` | Fréquence de la paire (en pourcentage) |
-| `Confidence P1 %` | Probabilité P1 → P2 (en pourcentage) |
-| `Confidence P2 %` | Probabilité P2 → P1 (en pourcentage) |
-| `Lift` | Force de l'association |
+| Column | Description |
+|--------|-------------|
+| `Product1` | First product (alphabetical order) |
+| `Product2` | Second product |
+| `Basket` | Formatted pair: `product1 → product2` |
+| `Support %` | Frequency of the pair (percentage) |
+| `Confidence P1 %` | Probability P1 → P2 (percentage) |
+| `Confidence P2 %` | Probability P2 → P1 (percentage) |
+| `Lift` | Strength of association |
 
 ---
 
 ## 🔬 Validation
 
-Le notebook contient une cellule de **validation croisée** qui vérifie :
+The notebook includes a **cross-validation** cell that checks:
 
-- ✅ Exactitude du Support, Confidence et Lift
-- ✅ Cohérence Support × TotalTrans = NbTransactions
-- ✅ Ordre alphabétique Product1 < Product2
-- ✅ Absence de doublons et de paires inverses (A→B / B→A)
-- ✅ Intégrité des arrondis (pas d'arrondi prématuré dans les calculs)
+- ✅ Accuracy of Support, Confidence, and Lift
+- ✅ Consistency: Support × TotalTrans = TransactionCount
+- ✅ Alphabetical order Product1 < Product2
+- ✅ No duplicates or inverse pairs (A→B / B→A)
+- ✅ Rounding integrity (no premature rounding in calculations)
 
 ---
 
-## 📈 Exemple de résultats (Cosine Similarity)
+## 📈 Example results (Cosine Similarity)
 
-| Produit | Recommandation | Score |
+| Product | Recommendation | Score |
 |---------|---------------|:-----:|
 | whole milk | yogurt | 0.0895 |
 | whole milk | coffee | 0.0632 |
@@ -126,6 +126,6 @@ Le notebook contient une cellule de **validation croisée** qui vérifie :
 
 ## 📝 Notes
 
-- Les valeurs de **Support** et **Confidence** sont stockées en décimal (0–1) pour les calculs et affichées en pourcentage (0–100)
-- Le **Lift** est stocké et affiché en valeur décimale
-- L'encodage du CSV est UTF-8 avec BOM pour une compatibilité Excel
+- **Support** and **Confidence** are stored as decimals (0–1) for calculations and displayed as percentages (0–100)
+- **Lift** is stored and displayed as a decimal value
+- CSV encoding is UTF-8 with BOM for Excel compatibility
