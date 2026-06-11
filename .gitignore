@@ -1,0 +1,24 @@
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# VS Code
+.vscode/
+
+# CSV exports (optional - uncomment if you want to exclude generated CSVs)
+# *.csv
+
+# OS files
+Thumbs.db
+.DS_Store
